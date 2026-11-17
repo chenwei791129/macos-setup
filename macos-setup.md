@@ -22,7 +22,6 @@
    brew install jq
    brew install gnu-tar
    brew install gnu-sed
-   brew install --ignore-dependencies podman-compose
    brew install trivy
    brew install k6
    brew install git
@@ -60,6 +59,12 @@
    brew install hashicorp/tap/packer
    brew install neovim
    brew install terragrunt
+   brew install mtr
+   brew install nmap
+   brew install shellcheck
+   brew install btop
+   brew install kind
+   brew install kubecolor/tap/kubecolor
 
    # GUI 應用程式 (cask)
    brew install --cask visual-studio-code
@@ -68,7 +73,7 @@
    brew install --cask mitmproxy
    brew install --cask firefox --language=zh-TW
    brew install --cask brave-browser
-   brew install --cask podman-desktop
+   brew install --cask podman-desktop # Compose 透過 Podman Desktop 安裝的 docker-compose，以 `podman compose` 使用
    brew install --cask thunderbird --language=zh-TW
    brew install --cask karabiner-elements
    brew install --cask monitorcontrol
@@ -389,7 +394,7 @@ brew install go-size-analyzer
 
 ```shell
 # 安裝虛擬音效卡 (require sudo password)
-brew install blackhole-2ch
+brew install --cask blackhole-2ch
 # 打開 `音訊 MIDI 設定` APP
 #  左下角 + → 建立多重輸出裝置, 右側勾選兩項 (你的耳機/喇叭 and BlackHole 2ch), 勾選兩者的「漂移修正」,  重新命名為「Meeting Multi-Output」
 
