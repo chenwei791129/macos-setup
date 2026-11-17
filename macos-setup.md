@@ -1,0 +1,547 @@
+# macOS 配置
+
+## 安裝 Homebrew 和 iTerm2
+1. Install package management and iterm2
+   ```shell
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+   source ~/.zprofile
+   
+   brew install --cask iterm2
+   ```
+
+## Firefox 設置
+1. Firefox Settings (about:config)
+   - browser.tabs.LoadBookmarksInTabs: true
+   - browser.bookmarks.openInTabClosesMenu: false
+
+## 系統設置
+1. System Settings
+   - Setup command + E to open Finder
+     1. Go to "system Settings" -> "Keyboard"
+     2. Select the button "Keyboard Shortcuts" which opens a sub-window
+     3. Select "Spotlight" in the sidebar
+     4. double tap on the current shortcut, usally: option + command + Space
+   - Speed up browsing on network shares
+     ```shell
+     defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE
+     # Verify
+     defaults read com.apple.desktopservices DSDontWriteNetworkStores
+     ```
+   - 防止系統在電池模式下於休眠期間自動喚醒
+     ```shell
+     sudo pmset -b powernap 0
+     sudo pmset -b tcpkeepalive 0
+     pmset -g custom | grep 'AC Power:\|Battery Power:\|tcpkeepalive\|powernap'
+     ```
+   - 設定 Cmd + E 打開 Finder
+     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> Spotlight
+     2. 將 "顯示 Finder 搜尋視窗設" 為 Cmd+E
+   - 設定 Cmd + Shift + Ｓ 為選取範圍截圖
+     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> 截圖
+     2. 將 "拷貝所選區域的圖片至剪貼板" 設為 Cmd+Shift+S
+   - [設定 Open with VSCode](https://gist.github.com/idleberg/bc65021a736e9139e3e31f7f2c761d5d)
+     1. 打開 Automator
+     2. 檔案 -> 新增 -> 快速動作
+     3. 工作流程接收目前的：檔案或資料夾，位置：任何應用程式
+     4. 將 "執行 Shell 工序指令" 拖曳至右方
+     5. 設定 script 內容，選擇傳遞輸入：作為引數使用
+        ```shell
+        open -a 'Visual Studio Code' "$@"
+        ```
+     7. 存檔為 "Open with VSCode"
+   - Font
+     ```shell
+     brew install --cask font-meslo-lg-nerd-font
+     # ~/.config/ghostty/config
+     font-family = MesloLGS Nerd Font
+     ```
+
+## Homebrew 套件
+
+1. Downloads Apps via package management
+   ```shell
+   brew install iproute2mac
+   brew install watch
+   brew install pipx
+   brew install tcptraceroute
+   brew install coreutils
+   brew install yq
+   brew install jq
+   brew install gnu-tar
+   brew install gnu-sed
+   brew install --ignore-dependencies podman-compose
+   brew install trivy
+   brew install k6
+   # brew install kubernetes-cli
+   # brew install go
+   brew install git
+   brew install unar
+   brew install tree
+   brew install fd
+   brew install ipcalc
+   brew install tldr
+   # brew install libmaxminddb
+   brew install mmdbinspect
+   brew install rsync
+   brew install netcat
+   brew install tcpdump
+   brew install lrzsz
+   brew install testssl
+   # brew install fnm # nodejs/npm version manage
+   brew install pnpm
+   brew install tfenv
+   brew install gh
+   brew install direnv
+   brew install gawk
+   brew install kubectx
+   brew install helm
+   brew install oras
+   brew install skopeo
+   brew install geoipupdate
+   brew install cloc
+   brew install bat
+   brew install sshpass
+   brew install rename
+   brew install glab
+   brew install tmux
+   brew install gping
+   brew install asdf
+   brew install connect
+   brew install bitwarden
+   brew install loop
+   brew install starship
+   brew install mitmproxy
+   brew install socat
+   brew install ripgrep
+   brew install --cask karabiner-elements
+   brew install --cask monitorcontrol
+   brew install --cask stats
+   brew install --cask dbeaver-community
+   brew install --cask navicat-premium-lite
+   # brew install --cask macs-fan-control
+   brew install --cask remote-desktop-manager
+   brew install --cask tabby
+   brew install --cask ghostty
+   brew install --cask spotify
+   brew install --cask aldente
+   #brew install --cask hiddenbar
+   brew install thaw
+   brew install --cask notion
+   brew install --cask pingplotter
+   brew install --cask wireshark
+   brew install --cask betterdisplay
+   brew install --cask snipaste
+   brew install --cask parsec
+   # 搭配 freecad-mcp 進行 3d 列印元件設計
+   brew install --cask freecad
+   # For macOS 26 to enable back Launchpad
+   brew install --cask launchos
+   # brew install --cask Sikarugir-App/sikarugir/sikarugir
+   brew install --cask utm
+   brew install --cask keka
+   brew install --cask iina
+   brew install --cask appcleaner
+   ```
+## 配置 Ghostty <https://ghostty.zerebos.com/>
+
+## 安裝 asdf 套件
+
+```shell
+asdf plugin add kubectl
+asdf list all kubectl
+asdf install kubectl 1.35.3
+asdf set --home kubectl 1.35.3
+```
+
+## Chrony 校時 (解決 macbook 過度放電導致日期跑掉)
+
+```shell
+# 安裝完後需要去 系統設定 > 一般 > 日期與時間，關閉自動同步
+brew install --cask chronycontrol
+# 安裝完後確認 chronyc 能夠正常執行
+chronyc sources -v
+# 編輯 config 新增以下配置 (立即強制跳到正確日期)
+makestep 1.0 3
+```
+
+## Git 設置
+1. Setup git alias
+   ```
+   git config --global alias.co checkout
+   git config --global alias.b branch
+   git config --global alias.c commit
+   git config --global alias.s status
+   git config --global alias.d diff
+   git config --global alias.m merge
+   git config --global alias.logg "log --graph --decorate --oneline --all"
+   ```
+
+1. Git setup
+   ```
+   git config --global user.name xxx
+   git config --global user.email xxx
+   git config --global pull.rebase true
+   git config --global core.ignorecase true
+   git config --global core.editor "code --wait"
+   git config --global init.defaultBranch main
+   git config --global init.defaultRefFormat main
+   git config --global diff.algorithm histogram
+   cat << EOL > ~/.gitignore
+   *.log
+   .DS_Store
+   .vscode/
+   .idea/
+   vendor/
+   node_modules/
+   .venv/
+   EOL
+   git config --global core.excludesfile ~/.gitignore
+   git config --global log.date iso
+   git config --global push.followtags true
+   git config --global push.autoSetupRemote true
+   git config --global branch.sort -committerdate
+   
+   brew install git-delta
+   git config --global core.pager delta
+   git config --global interactive.diffFilter 'delta --color-only'
+   git config --global delta.navigate true
+   git config --global merge.conflictStyle zdiff3
+   ```
+
+## Python 開發環境
+1. Python Version Tool Setup
+```shell
+# Install uv to ~/.local/bin
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Install each python version (uv python 取代 pyenv)
+uv python list
+uv python install cpython3.14
+uv python install cpython3.13
+uv python install cpython3.12
+uv python pin --global 3.13
+# (uv add 取代 pip)
+# Install Global tool (install to ~/.local/bin/) (un tool 取代 pipx)
+uv tool install ruff
+uv tool install ty
+# uv tool install podman-compose
+uv tool install tcping
+uv tool install httpie
+uv tool install asitop
+```
+
+## Go 開發環境
+1. Go Version Tool Setup
+```shell
+brew install goenv
+echo 'eval "$(goenv init -)"' >> ~/.zshrc
+goenv install 1.25
+goenv global 1.25
+source ~/.zshrc
+# 檔案大小分析工具 （e.g. gsa eol-scan-binary --format text）
+brew install go-size-analyzer
+```
+
+1. Install brew packages
+   ```sh
+   brew install git-delta
+   brew install gnu-which
+   brew install hashicorp/tap/packer
+   brew install neovim
+   brew install terragrunt
+   ```
+
+## PHP 開發環境
+
+1. [PHP Version Manager](https://github.com/Thavarshan/phpvm)
+   ```shell
+   curl -o- https://raw.githubusercontent.com/Thavarshan/phpvm/main/install.sh | bash
+   ```
+   
+1. Install PHP packages
+   ```shell
+   phpvm install 8.5
+   phpvm install 8.4
+   phpvm install 8.3
+   phpvm install 8.2
+   phpvm list
+   phpvm use 8.2
+   # Install Composer
+   php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+   php -r "if (hash_file('sha384', 'composer-setup.php') === 'dac665fdc30fdd8ec78b38b9800061b4150413ff2e3b6f88543c636f7cd84f6db9189d43a81e5503cda447da73c7e5b6') { echo 'Installer verified'.PHP_EOL; } else { echo 'Installer corrupt'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
+   php composer-setup.php
+   php -r "unlink('composer-setup.php');"
+   sudo mv composer.phar /usr/local/bin/composer
+   ```
+
+## 安裝桌面應用
+1. Downloads Apps
+   - [Microsoft Visual Studio Code](https://code.visualstudio.com/download)
+   - [Firefox](https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=zh-TW)
+   - [Brave](https://laptop-updates.brave.com/latest/osx)
+   - [Podman](https://github.com/containers/podman/releases/download/v5.4.2/podman-installer-macos-arm64.pkg)
+   - [Podman Desktop](https://podman-desktop.io/downloads)
+   - [威注音輸入法(簡體輸出)](https://github.com/vChewing/vChewing-macOS)
+   - [Mozilla Thunderbird](https://www.thunderbird.net/zh-TW/)
+
+1. Downloads Apps from Store
+   - Microsoft To-Do
+   - Line
+   - Amphetamine
+   - Bitwarden
+
+1. Terminal Setup
+   - Powerlevel10k
+     ```shell
+     git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
+     echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>~/.zshrc
+     ```
+
+## 配置 VScode Extensions
+1. Setup Microsoft Visual Studio Code Extensions via cli
+   ```shell
+   code --install-extension anthropic.claude-code
+   code --install-extension astral-sh.ty
+   code --install-extension bierner.markdown-mermaid
+   code --install-extension bmarkovic.haproxy
+   code --install-extension caponetto.vscode-diff-viewer
+   code --install-extension charliermarsh.ruff
+   code --install-extension christian-kohler.path-intellisense
+   code --install-extension codezombiech.gitignore
+   code --install-extension drblury.protobuf-vsc
+   code --install-extension eamodio.gitlens
+   code --install-extension fengtan.ldap-explorer
+   code --install-extension firefox-devtools.vscode-firefox-debug
+   code --install-extension github.copilot
+   code --install-extension github.copilot-chat
+   code --install-extension github.vscode-github-actions
+   code --install-extension github.vscode-pull-request-github
+   code --install-extension golang.go
+   code --install-extension google.gemini-cli-vscode-ide-companion
+   code --install-extension gruntfuggly.todo-tree
+   code --install-extension hediet.vscode-drawio
+   code --install-extension hogashi.crontab-syntax-highlight
+   code --install-extension humao.rest-client
+   code --install-extension iliazeus.vscode-ansi
+   code --install-extension marp-team.marp-vscode
+   code --install-extension mechatroner.rainbow-csv
+   code --install-extension mikestead.dotenv
+   code --install-extension mitchdenny.ecdc
+   code --install-extension ms-azuretools.vscode-containers
+   code --install-extension ms-ceintl.vscode-language-pack-zh-hant
+   code --install-extension ms-kubernetes-tools.vscode-kubernetes-tools
+   code --install-extension ms-python.debugpy
+   code --install-extension ms-python.isort
+   code --install-extension ms-python.python
+   code --install-extension ms-python.vscode-python-envs
+   code --install-extension ms-vscode-remote.remote-containers
+   code --install-extension ms-vscode-remote.remote-ssh
+   code --install-extension ms-vscode-remote.remote-ssh-edit
+   code --install-extension ms-vscode.makefile-tools
+   code --install-extension ms-vscode.remote-explorer
+   code --install-extension ms-vscode.remote-server
+   code --install-extension qwtel.sqlite-viewer
+   code --install-extension redhat.ansible
+   code --install-extension redhat.vscode-yaml
+   code --install-extension samuelcolvin.jinjahtml
+   code --install-extension sanaajani.taskrunnercode
+   code --install-extension sst-dev.opencode
+   code --install-extension tamasfe.even-better-toml
+   code --install-extension tomoki1207.pdf
+   code --install-extension vscode-icons-team.vscode-icons
+   code --install-extension vue.volar
+   code --install-extension william-voyek.vscode-nginx
+   code --install-extension yinfei.luahelper
+   code --install-extension yzane.markdown-pdf
+   ```
+
+## 安裝本地 SSL 開發環境
+1. Setup mkcert to setup local ssl develop env
+   ```shell
+   brew install mkcert
+   brew install nss # if you use Firefox
+   mkcert -install
+   mkdir ~/certificate
+   mkcert -cert-file ~/certificate/localhost.pem -key-file ~/certificate/localhost.key localhost 127.0.0.1 ::1
+   mkcert -cert-file ~/certificate/kind.local.pem -key-file ~/certificate/kind.local.key "*.kind.local" kind.local 127.0.0.1 ::1
+   ```
+
+## 安裝 Node.js 開發環境
+1. mise (for npm global toolchain)
+   ```shell
+   brew install mise
+   mise use --global node@24
+   echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+   ```
+1. pnpm
+   ```shell
+   brew install pnpm
+   pnpm setup
+   ```
+
+
+
+1. 中國翻牆
+    - https://github.com/yanue/V2rayU (GUI client for Xray)
+1. Setup iTerm2 sz/rz
+    ```shell
+    brew install lrzsz
+    sudo curl -sLo /usr/local/bin/iterm2-send-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-send-zmodem.sh
+    sudo curl -sLo /usr/local/bin/iterm2-recv-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-recv-zmodem.sh
+    sudo sed -i 's|/usr/local/bin/rz|/opt/homebrew/bin/rz|' /usr/local/bin/iterm2-recv-zmodem.sh
+    sudo sed -i 's|/usr/local/bin/sz|/opt/homebrew/bin/sz|' /usr/local/bin/iterm2-send-zmodem.sh
+    sudo chmod +x /usr/local/bin/iterm2-recv-zmodem.sh /usr/local/bin/iterm2-send-zmodem.sh
+    ```
+
+    Add iTerm2 trigger (profiles->Advanced->Triggers) <https://github.com/RobberPhex/iterm2-zmodem>
+
+    ```text
+    Regular expression: rz waiting to receive.\*\*B0100
+    Action: Run Silent Coprocess
+    Parameters: /usr/local/bin/iterm2-send-zmodem.sh
+    Instant: checked
+
+    Regular expression: \*\*B00000000000000
+    Action: Run Silent Coprocess
+    Parameters: /usr/local/bin/iterm2-recv-zmodem.sh
+    Instant: checked
+    ```
+
+## 即時翻譯 
+
+```
+# 安裝虛擬音效卡 (require sudo password)
+brew install blackhole-2ch
+# 打開 `音訊 MIDI 設定` APP
+#  左下角 + → 建立多重輸出裝置, 右側勾選兩項 (你的耳機/喇叭 and BlackHole 2ch), 勾選兩者的「漂移修正」,  重新命名為「Meeting Multi-Output」
+
+```
+
+## 安裝 AI 開發環境
+
+MCPs
+- Sequential Thinking
+- Context7
+- Chrome DevTools
+- Serena
+
+CLIs
+- Claude Code
+- Codex Cli
+
+IDEs
+- Visual Studio Code
+
+RTK
+```shell
+brew install rtk
+```
+
+Shell
+```shell
+# npx -y 也可以使用 pnpm dlx 代替
+# Claude Code
+brew install --cask hamed-elfayome/claude-usage/claude-usage-tracker
+curl -fsSL https://claude.ai/install.sh | bash
+claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp
+# Browser
+claude mcp add --scope user chrome-devtools -- pnpm dlx chrome-devtools-mcp@latest --autoConnect
+# Serena (Memory)
+claude mcp add --scope user serena -- uvx --from git+https://github.com/oraios/serena serena start-mcp-server --enable-web-dashboard false --context=claude-code --project-from-cwd
+# Atlassian MCP
+claude mcp add atlassian --scope user \
+    -e JIRA_URL=https://<your-site>.atlassian.net \
+    -e JIRA_USERNAME="<your-email>" \
+    -e JIRA_API_TOKEN="<your-atlassian-api-token>" \
+    -e CONFLUENCE_URL=https://<your-site>.atlassian.net/wiki \
+    -e CONFLUENCE_USERNAME="<your-email>" \
+    -e CONFLUENCE_API_TOKEN="<your-atlassian-api-token>" \
+    -- uvx mcp-atlassian
+# Anthropics skills
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+# Freecad-mcp, see https://github.com/neka-nat/freecad-mcp
+claude mcp add --scope user freecad -- uvx freecad-mcp
+# Notion MCP
+claude mcp add --scope user --transport http notion https://mcp.notion.com/mcp
+# Slack
+claude mcp add --transport http --scope user --client-id <your-slack-client-id> --callback-port 3118 slack https://mcp.slack.com/mcp
+# obsidian skills
+/plugin marketplace add kepano/obsidian-skills
+/plugin install obsidian@obsidian-skills
+# https://github.com/vercel-labs/agent-browser for 日常瀏覽作業
+pnpm add -g agent-browser
+agent-browser install
+pnpm dlx skills add vercel-labs/agent-browser
+
+# grill-me skill
+npx skills add -g -y mattpocock/skills --skill grill-with-docs grilling domain-modeling
+
+# cloudflare security-audit-skill 找軟體漏洞
+npx skills add https://github.com/cloudflare/security-audit-skill \
+  --skill security-audit \
+  --global
+
+# herdr-cli
+npx skills add -g -y herdrdev/herdr --skill herdr
+
+# https://github.com/microsoft/playwright-cli for 開發使用 (debug 功能豐富)
+pnpm add -g @playwright/cli@latest
+cd ~ && playwright-cli install --skills
+
+# OpenAI codex
+alias codex="pnpm dlx @openai/codex"
+
+# Other MCPs
+https://oraios.github.io/serena/02-usage/030_clients.html
+
+# Other Skills
+https://github.com/obra/superpowers
+volta install agent-browser
+```
+
+### Pi Coding Agent
+```shell
+rtk init -g --agent pi
+npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+pi install npm:pi-mcp-adapter
+#pi install npm:pi-herdr-agents
+pi install npm:pi-subagents
+pi install npm:pi-codex-goal
+pi install npm:pi-simplify
+pi install npm:@narumitw/pi-accounts
+pi install npm:@narumitw/pi-usage
+pi install npm:@gotgenes/pi-anthropic-auth
+pi install npm:rpiv-todo
+pi install npm:pi-lens
+pi install npm:@chenwei791129/pi-local-settings
+pi install npm:@piex-dev/dap
+pi install npm:@dietrichgebert/ponytail
+
+# 注意這個是不知名的專案，小心使用，需觀察
+pi install npm:pi-process-monitor@2
+
+# setup global AGENTS.md
+vim ~/.pi/agent/AGENTS.md
+
+# Setup mcps
+vim ~/.agents/mcp.json
+
+# set global settting
+vim ~/.pi/agent/settings.json
+```
+
+### Claude plugins
+
+```claudecli
+claude plugin
+# obra/superpowers-marketplace
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace
+```
+
+## Other
+
+- 解決 console 無法正常顯示 powerlevel10k 符號 -> 使用 `MesloLGS NF` 字體
+- Herdr: `curl -fsSL https://herdr.dev/install.sh | sh`
