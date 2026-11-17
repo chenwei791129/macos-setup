@@ -16,8 +16,6 @@
    ```shell
    brew install iproute2mac
    brew install watch
-   brew install pipx
-   brew install tcptraceroute
    brew install coreutils
    brew install yq
    brew install jq
@@ -37,13 +35,11 @@
    # brew install libmaxminddb
    brew install mmdbinspect
    brew install rsync
-   brew install netcat
    brew install tcpdump
    brew install lrzsz
    brew install testssl
    # brew install fnm # nodejs/npm version manage
    brew install pnpm
-   brew install tfenv
    brew install gh
    brew install direnv
    brew install gawk
@@ -59,7 +55,6 @@
    brew install glab
    brew install tmux
    brew install gping
-   brew install asdf
    brew install connect
    brew install --cask bitwarden
    brew install --cask loop
@@ -187,15 +182,6 @@
     Instant: checked
     ```
 
-## 安裝 asdf 套件
-
-```shell
-asdf plugin add kubectl
-asdf list all kubectl
-asdf install kubectl 1.35.3
-asdf set --home kubectl 1.35.3
-```
-
 ## Chrony 校時 (解決 macbook 過度放電導致日期跑掉)
 
 ```shell
@@ -253,7 +239,7 @@ makestep 1.0 3
 
 ## 配置 mise
 
-統一管理 Go、Node.js 等語言版本（取代 goenv、nvm）。
+統一管理 Go、Node.js、kubectl、Terraform 等工具版本（取代 goenv、nvm、asdf、tfenv）。mise 也能直接讀取 asdf 的 `.tool-versions`。
 
 ```shell
 brew install mise
@@ -267,6 +253,12 @@ mise settings add idiomatic_version_file_enable_tools go
 mise settings add idiomatic_version_file_enable_tools node
 # python: .python-version, .python-versions
 mise settings add idiomatic_version_file_enable_tools python
+# terraform: .terraform-version（tfenv 使用的版本檔）
+mise settings add idiomatic_version_file_enable_tools terraform
+
+# 全域預設版本（Go、Node.js 見各自段落）
+mise use --global kubectl@1.35.3
+mise use --global terraform@latest
 ```
 
 ## Python 開發環境
