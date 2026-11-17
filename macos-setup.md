@@ -199,7 +199,7 @@ makestep 1.0 3
 
 ## 配置 mise
 
-統一管理 Go、Node.js、kubectl、Terraform 等工具版本（取代 goenv、nvm、asdf、tfenv）。mise 也能直接讀取 asdf 的 `.tool-versions`。
+統一管理 Go、Node.js、Bun、kubectl、Terraform 等工具版本（取代 goenv、nvm、asdf、tfenv）。mise 也能直接讀取 asdf 的 `.tool-versions`。
 
 ```shell
 brew install mise
@@ -213,12 +213,14 @@ source ~/.zshrc
 mise settings add idiomatic_version_file_enable_tools go
 # node: .nvmrc, .node-version, package.json
 mise settings add idiomatic_version_file_enable_tools node
+# bun: .bun-version, package.json
+mise settings add idiomatic_version_file_enable_tools bun
 # python: .python-version, .python-versions
 mise settings add idiomatic_version_file_enable_tools python
 # terraform: .terraform-version（tfenv 使用的版本檔）
 mise settings add idiomatic_version_file_enable_tools terraform
 
-# 全域預設版本（Go、Node.js 見各自段落）
+# 全域預設版本（Go、Node.js、Bun 見各自段落）
 mise use --global kubectl@1.35.3
 mise use --global terraform@latest
 ```
@@ -370,6 +372,10 @@ brew install go-size-analyzer
 1. Node.js（由 mise 管理，見「配置 mise」）
    ```shell
    mise use --global node@24
+   ```
+1. Bun（由 mise 管理，部分專案以 Bun 作為 runtime）
+   ```shell
+   mise use --global bun@latest
    ```
 1. pnpm（已於 Homebrew 套件安裝）
    ```shell
