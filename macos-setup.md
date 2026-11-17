@@ -10,48 +10,6 @@
    brew install --cask iterm2
    ```
 
-## 系統設置
-1. System Settings
-   - Setup command + E to open Finder
-     1. Go to "system Settings" -> "Keyboard"
-     2. Select the button "Keyboard Shortcuts" which opens a sub-window
-     3. Select "Spotlight" in the sidebar
-     4. double tap on the current shortcut, usally: option + command + Space
-   - Speed up browsing on network shares
-     ```shell
-     defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE
-     # Verify
-     defaults read com.apple.desktopservices DSDontWriteNetworkStores
-     ```
-   - 防止系統在電池模式下於休眠期間自動喚醒
-     ```shell
-     sudo pmset -b powernap 0
-     sudo pmset -b tcpkeepalive 0
-     pmset -g custom | grep 'AC Power:\|Battery Power:\|tcpkeepalive\|powernap'
-     ```
-   - 設定 Cmd + E 打開 Finder
-     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> Spotlight
-     2. 將 "顯示 Finder 搜尋視窗設" 為 Cmd+E
-   - 設定 Cmd + Shift + Ｓ 為選取範圍截圖
-     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> 截圖
-     2. 將 "拷貝所選區域的圖片至剪貼板" 設為 Cmd+Shift+S
-   - [設定 Open with VSCode](https://gist.github.com/idleberg/bc65021a736e9139e3e31f7f2c761d5d)
-     1. 打開 Automator
-     2. 檔案 -> 新增 -> 快速動作
-     3. 工作流程接收目前的：檔案或資料夾，位置：任何應用程式
-     4. 將 "執行 Shell 工序指令" 拖曳至右方
-     5. 設定 script 內容，選擇傳遞輸入：作為引數使用
-        ```shell
-        open -a 'Visual Studio Code' "$@"
-        ```
-     7. 存檔為 "Open with VSCode"
-   - Font
-     ```shell
-     brew install --cask font-meslo-lg-nerd-font
-     # ~/.config/ghostty/config
-     font-family = MesloLGS Nerd Font
-     ```
-
 ## Homebrew 套件
 
 1. Downloads Apps via package management
@@ -109,6 +67,15 @@
    brew install mitmproxy
    brew install socat
    brew install ripgrep
+   brew install gnu-which
+   brew install hashicorp/tap/packer
+   brew install neovim
+   brew install terragrunt
+   brew install --cask visual-studio-code
+   brew install --cask firefox --language=zh-TW
+   brew install --cask brave-browser
+   brew install --cask podman-desktop
+   brew install --cask thunderbird --language=zh-TW
    brew install --cask karabiner-elements
    brew install --cask monitorcontrol
    brew install --cask stats
@@ -138,7 +105,89 @@
    brew install --cask iina
    brew install --cask appcleaner
    ```
-## 配置 Ghostty <https://ghostty.zerebos.com/>
+
+## 安裝桌面應用
+1. Downloads Apps（無 Homebrew cask 的 app）
+   - [Podman](https://github.com/containers/podman/releases/download/v5.4.2/podman-installer-macos-arm64.pkg)
+   - [威注音輸入法(簡體輸出)](https://github.com/vChewing/vChewing-macOS)
+
+1. Downloads Apps from Store
+   - Microsoft To-Do
+   - Line
+   - Amphetamine
+   - Bitwarden
+
+## Firefox 設置
+1. Firefox Settings (about:config)
+   - browser.tabs.LoadBookmarksInTabs: true
+   - browser.bookmarks.openInTabClosesMenu: false
+
+## 系統設置
+1. System Settings
+   - Speed up browsing on network shares
+     ```shell
+     defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE
+     # Verify
+     defaults read com.apple.desktopservices DSDontWriteNetworkStores
+     ```
+   - 防止系統在電池模式下於休眠期間自動喚醒
+     ```shell
+     sudo pmset -b powernap 0
+     sudo pmset -b tcpkeepalive 0
+     pmset -g custom | grep 'AC Power:\|Battery Power:\|tcpkeepalive\|powernap'
+     ```
+   - 設定 Cmd + E 打開 Finder
+     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> Spotlight
+     2. 將 "顯示 Finder 搜尋視窗設" 為 Cmd+E
+   - 設定 Cmd + Shift + Ｓ 為選取範圍截圖
+     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> 截圖
+     2. 將 "拷貝所選區域的圖片至剪貼板" 設為 Cmd+Shift+S
+   - [設定 Open with VSCode](https://gist.github.com/idleberg/bc65021a736e9139e3e31f7f2c761d5d)
+     1. 打開 Automator
+     2. 檔案 -> 新增 -> 快速動作
+     3. 工作流程接收目前的：檔案或資料夾，位置：任何應用程式
+     4. 將 "執行 Shell 工序指令" 拖曳至右方
+     5. 設定 script 內容，選擇傳遞輸入：作為引數使用
+        ```shell
+        open -a 'Visual Studio Code' "$@"
+        ```
+     7. 存檔為 "Open with VSCode"
+
+## 終端機設定
+1. 配置 Ghostty <https://ghostty.zerebos.com/>
+1. Font
+   ```shell
+   brew install --cask font-meslo-lg-nerd-font
+   # ~/.config/ghostty/config
+   font-family = MesloLGS Nerd Font
+   ```
+1. Powerlevel10k（需使用上方的 MesloLGS Nerd Font，否則 console 無法正常顯示符號）
+   ```shell
+   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
+   echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>~/.zshrc
+   ```
+1. Setup iTerm2 sz/rz（`lrzsz` 已於 Homebrew 套件安裝）
+    ```shell
+    sudo curl -sLo /usr/local/bin/iterm2-send-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-send-zmodem.sh
+    sudo curl -sLo /usr/local/bin/iterm2-recv-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-recv-zmodem.sh
+    sudo sed -i 's|/usr/local/bin/rz|/opt/homebrew/bin/rz|' /usr/local/bin/iterm2-recv-zmodem.sh
+    sudo sed -i 's|/usr/local/bin/sz|/opt/homebrew/bin/sz|' /usr/local/bin/iterm2-send-zmodem.sh
+    sudo chmod +x /usr/local/bin/iterm2-recv-zmodem.sh /usr/local/bin/iterm2-send-zmodem.sh
+    ```
+
+    Add iTerm2 trigger (profiles->Advanced->Triggers) <https://github.com/RobberPhex/iterm2-zmodem>
+
+    ```text
+    Regular expression: rz waiting to receive.\*\*B0100
+    Action: Run Silent Coprocess
+    Parameters: /usr/local/bin/iterm2-send-zmodem.sh
+    Instant: checked
+
+    Regular expression: \*\*B00000000000000
+    Action: Run Silent Coprocess
+    Parameters: /usr/local/bin/iterm2-recv-zmodem.sh
+    Instant: checked
+    ```
 
 ## 安裝 asdf 套件
 
@@ -238,15 +287,6 @@ source ~/.zshrc
 brew install go-size-analyzer
 ```
 
-1. Install brew packages
-   ```sh
-   brew install git-delta
-   brew install gnu-which
-   brew install hashicorp/tap/packer
-   brew install neovim
-   brew install terragrunt
-   ```
-
 ## PHP 開發環境
 
 1. [PHP Version Manager](https://github.com/Thavarshan/phpvm)
@@ -269,34 +309,6 @@ brew install go-size-analyzer
    php -r "unlink('composer-setup.php');"
    sudo mv composer.phar /usr/local/bin/composer
    ```
-
-## 安裝桌面應用
-1. Downloads Apps
-   - [Microsoft Visual Studio Code](https://code.visualstudio.com/download)
-   - [Firefox](https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=zh-TW)
-   - [Brave](https://laptop-updates.brave.com/latest/osx)
-   - [Podman](https://github.com/containers/podman/releases/download/v5.4.2/podman-installer-macos-arm64.pkg)
-   - [Podman Desktop](https://podman-desktop.io/downloads)
-   - [威注音輸入法(簡體輸出)](https://github.com/vChewing/vChewing-macOS)
-   - [Mozilla Thunderbird](https://www.thunderbird.net/zh-TW/)
-
-1. Downloads Apps from Store
-   - Microsoft To-Do
-   - Line
-   - Amphetamine
-   - Bitwarden
-
-1. Terminal Setup
-   - Powerlevel10k
-     ```shell
-     git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
-     echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>~/.zshrc
-     ```
-
-## Firefox 設置
-1. Firefox Settings (about:config)
-   - browser.tabs.LoadBookmarksInTabs: true
-   - browser.bookmarks.openInTabClosesMenu: false
 
 ## 配置 VScode Extensions
 1. Setup Microsoft Visual Studio Code Extensions via cli
@@ -374,39 +386,10 @@ brew install go-size-analyzer
    mise use --global node@24
    echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
    ```
-1. pnpm
+1. pnpm（已於 Homebrew 套件安裝）
    ```shell
-   brew install pnpm
    pnpm setup
    ```
-
-
-
-1. 中國翻牆
-    - https://github.com/yanue/V2rayU (GUI client for Xray)
-1. Setup iTerm2 sz/rz
-    ```shell
-    brew install lrzsz
-    sudo curl -sLo /usr/local/bin/iterm2-send-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-send-zmodem.sh
-    sudo curl -sLo /usr/local/bin/iterm2-recv-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-recv-zmodem.sh
-    sudo sed -i 's|/usr/local/bin/rz|/opt/homebrew/bin/rz|' /usr/local/bin/iterm2-recv-zmodem.sh
-    sudo sed -i 's|/usr/local/bin/sz|/opt/homebrew/bin/sz|' /usr/local/bin/iterm2-send-zmodem.sh
-    sudo chmod +x /usr/local/bin/iterm2-recv-zmodem.sh /usr/local/bin/iterm2-send-zmodem.sh
-    ```
-
-    Add iTerm2 trigger (profiles->Advanced->Triggers) <https://github.com/RobberPhex/iterm2-zmodem>
-
-    ```text
-    Regular expression: rz waiting to receive.\*\*B0100
-    Action: Run Silent Coprocess
-    Parameters: /usr/local/bin/iterm2-send-zmodem.sh
-    Instant: checked
-
-    Regular expression: \*\*B00000000000000
-    Action: Run Silent Coprocess
-    Parameters: /usr/local/bin/iterm2-recv-zmodem.sh
-    Instant: checked
-    ```
 
 ## 即時翻譯 
 
@@ -484,6 +467,7 @@ npx skills add https://github.com/cloudflare/security-audit-skill \
   --global
 
 # herdr-cli
+curl -fsSL https://herdr.dev/install.sh | sh
 npx skills add -g -y herdrdev/herdr --skill herdr
 
 # https://github.com/microsoft/playwright-cli for 開發使用 (debug 功能豐富)
@@ -498,7 +482,6 @@ https://oraios.github.io/serena/02-usage/030_clients.html
 
 # Other Skills
 https://github.com/obra/superpowers
-volta install agent-browser
 ```
 
 ### Pi Coding Agent
@@ -543,5 +526,4 @@ claude plugin
 
 ## Other
 
-- 解決 console 無法正常顯示 powerlevel10k 符號 -> 使用 `MesloLGS NF` 字體
-- Herdr: `curl -fsSL https://herdr.dev/install.sh | sh`
+- 中國翻牆：https://github.com/yanue/V2rayU (GUI client for Xray)
