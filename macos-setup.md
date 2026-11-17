@@ -14,6 +14,7 @@
 
 1. Downloads Apps via package management
    ```shell
+   # 命令列工具
    brew install iproute2mac
    brew install watch
    brew install coreutils
@@ -52,17 +53,19 @@
    brew install tmux
    brew install gping
    brew install connect
-   brew install --cask bitwarden
-   brew install --cask loop
    brew install starship
-   brew install --cask mitmproxy
    brew install socat
    brew install ripgrep
    brew install gnu-which
    brew install hashicorp/tap/packer
    brew install neovim
    brew install terragrunt
+
+   # GUI 應用程式 (cask)
    brew install --cask visual-studio-code
+   brew install --cask bitwarden
+   brew install --cask loop
+   brew install --cask mitmproxy
    brew install --cask firefox --language=zh-TW
    brew install --cask brave-browser
    brew install --cask podman-desktop
