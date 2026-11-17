@@ -147,41 +147,6 @@
         ```
      7. 存檔為 "Open with VSCode"
 
-## 終端機設定
-1. 配置 Ghostty <https://ghostty.zerebos.com/>
-1. Font
-   ```shell
-   brew install --cask font-meslo-lg-nerd-font
-   # ~/.config/ghostty/config
-   font-family = MesloLGS Nerd Font
-   ```
-1. Starship（已於 Homebrew 套件安裝；需使用上方的 MesloLGS Nerd Font，否則無法正常顯示圖示）
-   ```shell
-   echo 'eval "$(starship init zsh)"' >> ~/.zshrc
-   ```
-1. Setup iTerm2 sz/rz（`lrzsz` 已於 Homebrew 套件安裝）
-    ```shell
-    sudo curl -sLo /usr/local/bin/iterm2-send-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-send-zmodem.sh
-    sudo curl -sLo /usr/local/bin/iterm2-recv-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-recv-zmodem.sh
-    sudo sed -i 's|/usr/local/bin/rz|/opt/homebrew/bin/rz|' /usr/local/bin/iterm2-recv-zmodem.sh
-    sudo sed -i 's|/usr/local/bin/sz|/opt/homebrew/bin/sz|' /usr/local/bin/iterm2-send-zmodem.sh
-    sudo chmod +x /usr/local/bin/iterm2-recv-zmodem.sh /usr/local/bin/iterm2-send-zmodem.sh
-    ```
-
-    Add iTerm2 trigger (profiles->Advanced->Triggers) <https://github.com/RobberPhex/iterm2-zmodem>
-
-    ```text
-    Regular expression: rz waiting to receive.\*\*B0100
-    Action: Run Silent Coprocess
-    Parameters: /usr/local/bin/iterm2-send-zmodem.sh
-    Instant: checked
-
-    Regular expression: \*\*B00000000000000
-    Action: Run Silent Coprocess
-    Parameters: /usr/local/bin/iterm2-recv-zmodem.sh
-    Instant: checked
-    ```
-
 ## Chrony 校時 (解決 macbook 過度放電導致日期跑掉)
 
 ```shell
@@ -244,6 +209,8 @@ makestep 1.0 3
 ```shell
 brew install mise
 echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+# 非互動環境（cron、不載入 .zshrc 的 IDE 工作）透過 shims 使用 mise 管理的工具
+echo 'eval "$(mise activate zsh --shims)"' >> ~/.zprofile
 source ~/.zshrc
 
 # 讀取專案中其他工具的版本檔（預設關閉，需逐一開啟）
@@ -260,6 +227,45 @@ mise settings add idiomatic_version_file_enable_tools terraform
 mise use --global kubectl@1.35.3
 mise use --global terraform@latest
 ```
+
+## 終端機設定
+1. 配置 Ghostty <https://ghostty.zerebos.com/>
+1. Font
+   ```shell
+   brew install --cask font-meslo-lg-nerd-font
+   # ~/.config/ghostty/config
+   font-family = MesloLGS Nerd Font
+   ```
+1. direnv（已於 Homebrew 套件安裝）：進入有 `.envrc` 的目錄時自動載入環境變數
+   ```shell
+   echo 'eval "$(direnv hook zsh)"' >> ~/.zshrc
+   ```
+1. Starship（已於 Homebrew 套件安裝；需使用上方的 MesloLGS Nerd Font，否則無法正常顯示圖示）
+   ```shell
+   echo 'eval "$(starship init zsh)"' >> ~/.zshrc
+   ```
+1. Setup iTerm2 sz/rz（`lrzsz` 已於 Homebrew 套件安裝）
+    ```shell
+    sudo curl -sLo /usr/local/bin/iterm2-send-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-send-zmodem.sh
+    sudo curl -sLo /usr/local/bin/iterm2-recv-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-recv-zmodem.sh
+    sudo sed -i 's|/usr/local/bin/rz|/opt/homebrew/bin/rz|' /usr/local/bin/iterm2-recv-zmodem.sh
+    sudo sed -i 's|/usr/local/bin/sz|/opt/homebrew/bin/sz|' /usr/local/bin/iterm2-send-zmodem.sh
+    sudo chmod +x /usr/local/bin/iterm2-recv-zmodem.sh /usr/local/bin/iterm2-send-zmodem.sh
+    ```
+
+    Add iTerm2 trigger (profiles->Advanced->Triggers) <https://github.com/RobberPhex/iterm2-zmodem>
+
+    ```text
+    Regular expression: rz waiting to receive.\*\*B0100
+    Action: Run Silent Coprocess
+    Parameters: /usr/local/bin/iterm2-send-zmodem.sh
+    Instant: checked
+
+    Regular expression: \*\*B00000000000000
+    Action: Run Silent Coprocess
+    Parameters: /usr/local/bin/iterm2-recv-zmodem.sh
+    Instant: checked
+    ```
 
 ## Python 開發環境
 1. Python Version Tool Setup
@@ -478,8 +484,8 @@ npx skills add -g -y herdrdev/herdr --skill herdr
 pnpm add -g @playwright/cli@latest
 cd ~ && playwright-cli install --skills
 
-# OpenAI codex
-alias codex="pnpm dlx @openai/codex"
+# OpenAI Codex CLI
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
 
 # Other MCPs
 https://oraios.github.io/serena/02-usage/030_clients.html
