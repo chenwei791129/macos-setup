@@ -10,11 +10,6 @@
    brew install --cask iterm2
    ```
 
-## Firefox 設置
-1. Firefox Settings (about:config)
-   - browser.tabs.LoadBookmarksInTabs: true
-   - browser.bookmarks.openInTabClosesMenu: false
-
 ## 系統設置
 1. System Settings
    - Setup command + E to open Finder
@@ -297,6 +292,11 @@ brew install go-size-analyzer
      git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
      echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>~/.zshrc
      ```
+
+## Firefox 設置
+1. Firefox Settings (about:config)
+   - browser.tabs.LoadBookmarksInTabs: true
+   - browser.bookmarks.openInTabClosesMenu: false
 
 ## 配置 VScode Extensions
 1. Setup Microsoft Visual Studio Code Extensions via cli
