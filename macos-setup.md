@@ -38,6 +38,7 @@
    brew install testssl
    brew install pnpm
    brew install gh
+   brew install bitwarden-cli
    brew install direnv
    brew install gawk
    brew install kubectx
