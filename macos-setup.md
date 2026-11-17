@@ -99,11 +99,15 @@
    brew install --cask freecad
    # For macOS 26 to enable back Launchpad
    brew install --cask launchos
+   brew install --cask chenwei791129/apps/launchpal
    # brew install --cask Sikarugir-App/sikarugir/sikarugir
    brew install --cask utm
    brew install --cask keka
    brew install --cask iina
    brew install --cask appcleaner
+   brew install --cask sourcetree
+   brew install --cask gcloud-cli
+   brew install --cask steipete/tap/codexbar
    ```
 
 ## 安裝桌面應用
