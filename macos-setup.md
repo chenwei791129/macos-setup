@@ -33,7 +33,7 @@
    brew install tree
    brew install fd
    brew install ipcalc
-   brew install tldr
+   brew install tlrc
    # brew install libmaxminddb
    brew install mmdbinspect
    brew install rsync
@@ -61,10 +61,10 @@
    brew install gping
    brew install asdf
    brew install connect
-   brew install bitwarden
-   brew install loop
+   brew install --cask bitwarden
+   brew install --cask loop
    brew install starship
-   brew install mitmproxy
+   brew install --cask mitmproxy
    brew install socat
    brew install ripgrep
    brew install gnu-which
@@ -88,7 +88,7 @@
    brew install --cask spotify
    brew install --cask aldente
    #brew install --cask hiddenbar
-   brew install thaw
+   brew install --cask thaw
    brew install --cask notion
    brew install --cask pingplotter
    brew install --cask wireshark
@@ -115,7 +115,6 @@
    - Microsoft To-Do
    - Line
    - Amphetamine
-   - Bitwarden
 
 ## Firefox 設置
 1. Firefox Settings (about:config)
@@ -161,10 +160,9 @@
    # ~/.config/ghostty/config
    font-family = MesloLGS Nerd Font
    ```
-1. Powerlevel10k（需使用上方的 MesloLGS Nerd Font，否則 console 無法正常顯示符號）
+1. Starship（已於 Homebrew 套件安裝；需使用上方的 MesloLGS Nerd Font，否則無法正常顯示圖示）
    ```shell
-   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/powerlevel10k
-   echo 'source ~/powerlevel10k/powerlevel10k.zsh-theme' >>~/.zshrc
+   echo 'eval "$(starship init zsh)"' >> ~/.zshrc
    ```
 1. Setup iTerm2 sz/rz（`lrzsz` 已於 Homebrew 套件安裝）
     ```shell
@@ -253,6 +251,24 @@ makestep 1.0 3
    git config --global merge.conflictStyle zdiff3
    ```
 
+## 配置 mise
+
+統一管理 Go、Node.js 等語言版本（取代 goenv、nvm）。
+
+```shell
+brew install mise
+echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+source ~/.zshrc
+
+# 讀取專案中其他工具的版本檔（預設關閉，需逐一開啟）
+# go: .go-version, go.mod, go.work
+mise settings add idiomatic_version_file_enable_tools go
+# node: .nvmrc, .node-version, package.json
+mise settings add idiomatic_version_file_enable_tools node
+# python: .python-version, .python-versions
+mise settings add idiomatic_version_file_enable_tools python
+```
+
 ## Python 開發環境
 1. Python Version Tool Setup
 ```shell
@@ -265,6 +281,8 @@ uv python install cpython3.14
 uv python install cpython3.13
 uv python install cpython3.12
 uv python pin --global 3.13
+# 讓 mise 使用 uv 安裝的 Python，避免專案有 .python-version 時 mise 重複下載
+mise sync python --uv
 # (uv add 取代 pip)
 # Install Global tool (install to ~/.local/bin/) (un tool 取代 pipx)
 uv tool install ruff
@@ -278,11 +296,7 @@ uv tool install asitop
 ## Go 開發環境
 1. Go Version Tool Setup
 ```shell
-brew install goenv
-echo 'eval "$(goenv init -)"' >> ~/.zshrc
-goenv install 1.25
-goenv global 1.25
-source ~/.zshrc
+mise use --global go@1.25
 # 檔案大小分析工具 （e.g. gsa eol-scan-binary --format text）
 brew install go-size-analyzer
 ```
@@ -380,11 +394,9 @@ brew install go-size-analyzer
    ```
 
 ## 安裝 Node.js 開發環境
-1. mise (for npm global toolchain)
+1. Node.js（由 mise 管理，見「配置 mise」）
    ```shell
-   brew install mise
    mise use --global node@24
-   echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
    ```
 1. pnpm（已於 Homebrew 套件安裝）
    ```shell
