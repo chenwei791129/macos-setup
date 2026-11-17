@@ -429,7 +429,6 @@ Shell
 ```shell
 # npx -y 也可以使用 pnpm dlx 代替
 # Claude Code
-brew install --cask hamed-elfayome/claude-usage/claude-usage-tracker
 curl -fsSL https://claude.ai/install.sh | bash
 claude mcp add --scope user --transport http context7 https://mcp.context7.com/mcp
 # Browser
