@@ -270,7 +270,6 @@ mise sync python --uv
 # Install Global tool (install to ~/.local/bin/) (un tool 取代 pipx)
 uv tool install ruff
 uv tool install ty
-# uv tool install podman-compose
 uv tool install tcping
 uv tool install httpie
 uv tool install asitop
