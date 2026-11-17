@@ -403,7 +403,7 @@ brew install go-size-analyzer
 ## 安裝 Node.js 開發環境
 1. Node.js（由 mise 管理，見「配置 mise」）
    ```shell
-   mise use --global node@24
+   mise use --global node@lts
    ```
 1. Bun（由 mise 管理，部分專案以 Bun 作為 runtime）
    ```shell
