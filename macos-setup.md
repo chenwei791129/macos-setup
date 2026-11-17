@@ -155,7 +155,7 @@ makestep 1.0 3
 
 ## Git 設置
 1. Setup git alias
-   ```
+   ```shell
    git config --global alias.co checkout
    git config --global alias.b branch
    git config --global alias.c commit
@@ -166,7 +166,7 @@ makestep 1.0 3
    ```
 
 1. Git setup
-   ```
+   ```shell
    git config --global user.name xxx
    git config --global user.email xxx
    git config --global pull.rebase true
@@ -384,7 +384,7 @@ brew install go-size-analyzer
 
 ## 即時翻譯 
 
-```
+```shell
 # 安裝虛擬音效卡 (require sudo password)
 brew install blackhole-2ch
 # 打開 `音訊 MIDI 設定` APP
@@ -508,7 +508,7 @@ vim ~/.pi/agent/settings.json
 
 ### Claude plugins
 
-```claudecli
+```text
 claude plugin
 # obra/superpowers-marketplace
 /plugin marketplace add obra/superpowers-marketplace
