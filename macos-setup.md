@@ -67,6 +67,26 @@
    brew install btop
    brew install kind
    brew install kubecolor/tap/kubecolor
+   brew install awscli
+   brew install cloud-provider-kind
+   brew install bind
+   brew install dnspyre
+   brew install mysql-client
+   echo 'export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"' >> ~/.zshrc # keg-only，需手動加入 PATH
+   brew install grc
+   brew install gnu-time
+   brew install flamegraph
+   brew install wireshark
+   brew install grype
+   brew install tokei
+   brew install git-filter-repo
+   brew install luarocks
+   brew install create-dmg
+   brew install imagemagick
+   brew install poppler
+   brew install agent-browser
+   brew install atlassian/acli/acli
+   brew install googleworkspace-cli
 
    # GUI 應用程式 (cask)
    brew install --cask visual-studio-code
@@ -91,7 +111,6 @@
    brew install --cask thaw
    brew install --cask notion
    brew install --cask pingplotter
-   brew install --cask wireshark
    brew install --cask betterdisplay
    brew install --cask snipaste
    brew install --cask parsec
@@ -456,8 +475,7 @@ claude mcp add --transport http --scope user --client-id <your-slack-client-id> 
 # obsidian skills
 /plugin marketplace add kepano/obsidian-skills
 /plugin install obsidian@obsidian-skills
-# https://github.com/vercel-labs/agent-browser for 日常瀏覽作業
-pnpm add -g agent-browser
+# https://github.com/vercel-labs/agent-browser for 日常瀏覽作業（已於 Homebrew 套件安裝）
 agent-browser install
 pnpm dlx skills add vercel-labs/agent-browser
 
