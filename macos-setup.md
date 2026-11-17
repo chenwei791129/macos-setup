@@ -22,6 +22,7 @@
    brew install jq
    brew install gnu-tar
    brew install gnu-sed
+   brew install grep
    brew install trivy
    brew install k6
    brew install git
