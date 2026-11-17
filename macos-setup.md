@@ -1,13 +1,13 @@
 # macOS 配置
 
-## 安裝 Homebrew 和 iTerm2
-1. Install package management and iterm2
+## 安裝 Homebrew 和 Tabby
+1. Install package management and Tabby
    ```shell
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
    source ~/.zprofile
    
-   brew install --cask iterm2
+   brew install --cask tabby
    ```
 
 ## Homebrew 套件
@@ -36,7 +36,6 @@
    brew install mmdbinspect
    brew install rsync
    brew install tcpdump
-   brew install lrzsz
    brew install testssl
    # brew install fnm # nodejs/npm version manage
    brew install pnpm
@@ -78,7 +77,6 @@
    brew install --cask navicat-premium-lite
    # brew install --cask macs-fan-control
    brew install --cask remote-desktop-manager
-   brew install --cask tabby
    brew install --cask ghostty
    brew install --cask spotify
    brew install --cask aldente
@@ -236,6 +234,7 @@ mise use --global terraform@latest
    # ~/.config/ghostty/config
    font-family = MesloLGS Nerd Font
    ```
+   Tabby：Settings -> Appearance -> Font 選擇 `MesloLGS Nerd Font`
 1. direnv（已於 Homebrew 套件安裝）：進入有 `.envrc` 的目錄時自動載入環境變數
    ```shell
    echo 'eval "$(direnv hook zsh)"' >> ~/.zshrc
@@ -244,28 +243,7 @@ mise use --global terraform@latest
    ```shell
    echo 'eval "$(starship init zsh)"' >> ~/.zshrc
    ```
-1. Setup iTerm2 sz/rz（`lrzsz` 已於 Homebrew 套件安裝）
-    ```shell
-    sudo curl -sLo /usr/local/bin/iterm2-send-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-send-zmodem.sh
-    sudo curl -sLo /usr/local/bin/iterm2-recv-zmodem.sh https://raw.githubusercontent.com/RobberPhex/iterm2-zmodem/master/iterm2-recv-zmodem.sh
-    sudo sed -i 's|/usr/local/bin/rz|/opt/homebrew/bin/rz|' /usr/local/bin/iterm2-recv-zmodem.sh
-    sudo sed -i 's|/usr/local/bin/sz|/opt/homebrew/bin/sz|' /usr/local/bin/iterm2-send-zmodem.sh
-    sudo chmod +x /usr/local/bin/iterm2-recv-zmodem.sh /usr/local/bin/iterm2-send-zmodem.sh
-    ```
-
-    Add iTerm2 trigger (profiles->Advanced->Triggers) <https://github.com/RobberPhex/iterm2-zmodem>
-
-    ```text
-    Regular expression: rz waiting to receive.\*\*B0100
-    Action: Run Silent Coprocess
-    Parameters: /usr/local/bin/iterm2-send-zmodem.sh
-    Instant: checked
-
-    Regular expression: \*\*B00000000000000
-    Action: Run Silent Coprocess
-    Parameters: /usr/local/bin/iterm2-recv-zmodem.sh
-    Instant: checked
-    ```
+1. Tabby 已內建 Zmodem（sz/rz）檔案傳輸，本機不需額外設定；遠端主機需安裝 `lrzsz`
 
 ## Python 開發環境
 1. Python Version Tool Setup
