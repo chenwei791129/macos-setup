@@ -24,8 +24,6 @@
    brew install --ignore-dependencies podman-compose
    brew install trivy
    brew install k6
-   # brew install kubernetes-cli
-   # brew install go
    brew install git
    brew install unar
    brew install tree
@@ -37,7 +35,6 @@
    brew install rsync
    brew install tcpdump
    brew install testssl
-   # brew install fnm # nodejs/npm version manage
    brew install pnpm
    brew install gh
    brew install direnv
