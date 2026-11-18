@@ -643,7 +643,7 @@ brew install go-size-analyzer
    brew install nss # if you use Firefox
    mkcert -install
    mkdir ~/certificate
-   mkcert -cert-file ~/certificate/localhost.pem -key-file ~/certificate/localhost.key localhost 127.0.0.1 ::1
+   mkcert -cert-file ~/certificate/localhost.pem -key-file ~/certificate/localhost.key localhost "*.local.test" local.test 127.0.0.1 ::1
    mkcert -cert-file ~/certificate/kind.local.pem -key-file ~/certificate/kind.local.key "*.kind.local" kind.local 127.0.0.1 ::1
    ```
 
