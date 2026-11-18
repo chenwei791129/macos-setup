@@ -158,12 +158,17 @@
      sudo pmset -b tcpkeepalive 0
      pmset -g custom | grep 'AC Power:\|Battery Power:\|tcpkeepalive\|powernap'
      ```
-   - 設定 Cmd + E 打開 Finder
-     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> Spotlight
-     2. 將 "顯示 Finder 搜尋視窗設" 為 Cmd+E
-   - 設定 Cmd + Shift + Ｓ 為選取範圍截圖
-     1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> 截圖
-     2. 將 "拷貝所選區域的圖片至剪貼板" 設為 Cmd+Shift+S
+   - 設定系統快速鍵：Cmd + E 顯示 Finder 搜尋視窗、Cmd + Shift + S 拷貝所選區域截圖至剪貼板
+     ```shell
+     # Cmd+E：顯示 Finder 搜尋視窗（鍵盤快速鍵 -> Spotlight，ID 65）
+     defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 65 \
+       '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>101</integer><integer>14</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+     # Cmd+Shift+S：拷貝所選區域的圖片至剪貼板（鍵盤快速鍵 -> 截圖，ID 31）
+     defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 31 \
+       '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>115</integer><integer>1</integer><integer>1179648</integer></array><key>type</key><string>standard</string></dict></dict>'
+     # 立即套用（私有工具；若未生效，登出再登入）
+     /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+     ```
    - 設定 Open with VSCode（Finder 右鍵 → 快速動作 → Open with VSCode，等同 Automator 建立的快速動作）
      <details><summary>指令（建立 ~/Library/Services/Open with VSCode.workflow）</summary>
 
