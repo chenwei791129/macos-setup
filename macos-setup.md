@@ -123,6 +123,7 @@
    brew install --cask keka
    brew install --cask iina
    brew install --cask appcleaner
+   brew install --cask mcbopomofo # 小麥注音輸入法
    brew install --cask sourcetree
    brew install --cask gcloud-cli
    brew install --cask steipete/tap/codexbar
@@ -131,7 +132,7 @@
 ## 安裝桌面應用
 1. Downloads Apps（無 Homebrew cask 的 app）
    - [Podman](https://github.com/containers/podman/releases/download/v5.4.2/podman-installer-macos-arm64.pkg)
-   - [威注音輸入法(簡體輸出)](https://github.com/vChewing/vChewing-macOS)
+   - （選擇性安裝，有簡體中文需求時）[唯音輸入法（原威注音）](https://github.com/vChewing/vChewing-macOS)
 
 1. Downloads Apps from Store
    - Microsoft To-Do
