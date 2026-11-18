@@ -756,9 +756,10 @@ https://github.com/obra/superpowers
 
 ### Pi Coding Agent
 ```shell
-rtk init -g --agent pi
 # 以 bun 安裝（官方提供的安裝方式之一）；之後以 `pi update` 更新，會自動改用 bun
 bun add -g --ignore-scripts @earendil-works/pi-coding-agent
+# 為 Pi 安裝 rtk 擴充（寫入 ~/.pi/agent/extensions/rtk.ts）
+rtk init -g --agent pi
 pi install npm:pi-mcp-adapter
 #pi install npm:pi-herdr-agents
 pi install npm:pi-subagents
