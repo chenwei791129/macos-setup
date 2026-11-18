@@ -131,7 +131,7 @@
 
 ## 安裝桌面應用
 1. Downloads Apps（無 Homebrew cask 的 app）
-   - [Podman](https://github.com/containers/podman/releases/latest)：下載最新版的 `podman-installer-macos-arm64.pkg`
+   - [Podman](https://github.com/containers/podman/releases/latest/download/podman-installer-macos-arm64.pkg)
    - （選擇性安裝，有簡體中文需求時）[唯音輸入法（原威注音）](https://github.com/vChewing/vChewing-macOS)
 
 1. Downloads Apps from Store
