@@ -655,6 +655,8 @@ brew install go-size-analyzer
 1. Bun（由 mise 管理，部分專案以 Bun 作為 runtime）
    ```shell
    mise use --global bun@latest
+   # bun add -g 安裝的指令放在 ~/.bun/bin
+   echo 'export PATH="$HOME/.bun/bin:$PATH"' >> ~/.zshrc
    ```
 1. pnpm（已於 Homebrew 套件安裝）
    ```shell
@@ -755,8 +757,8 @@ https://github.com/obra/superpowers
 ### Pi Coding Agent
 ```shell
 rtk init -g --agent pi
-# 官方安裝腳本（鎖定相依版本，之後以 `pi update` 更新）
-curl -fsSL https://pi.dev/install.sh | sh
+# 以 bun 安裝（官方提供的安裝方式之一）；之後以 `pi update` 更新，會自動改用 bun
+bun add -g --ignore-scripts @earendil-works/pi-coding-agent
 pi install npm:pi-mcp-adapter
 #pi install npm:pi-herdr-agents
 pi install npm:pi-subagents
