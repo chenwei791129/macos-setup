@@ -164,16 +164,260 @@
    - 設定 Cmd + Shift + Ｓ 為選取範圍截圖
      1. 設定 -> 鍵盤 -> 鍵盤快速鍵 -> 截圖
      2. 將 "拷貝所選區域的圖片至剪貼板" 設為 Cmd+Shift+S
-   - [設定 Open with VSCode](https://gist.github.com/idleberg/bc65021a736e9139e3e31f7f2c761d5d)
-     1. 打開 Automator
-     2. 檔案 -> 新增 -> 快速動作
-     3. 工作流程接收目前的：檔案或資料夾，位置：任何應用程式
-     4. 將 "執行 Shell 工序指令" 拖曳至右方
-     5. 設定 script 內容，選擇傳遞輸入：作為引數使用
-        ```shell
-        open -a 'Visual Studio Code' "$@"
-        ```
-     7. 存檔為 "Open with VSCode"
+   - 設定 Open with VSCode（Finder 右鍵 → 快速動作 → Open with VSCode，等同 Automator 建立的快速動作）
+     <details><summary>指令（建立 ~/Library/Services/Open with VSCode.workflow）</summary>
+
+       ```shell
+       wf="$HOME/Library/Services/Open with VSCode.workflow/Contents"
+       mkdir -p "$wf"
+       cat > "$wf/Info.plist" <<'PLIST_EOF'
+       <?xml version="1.0" encoding="UTF-8"?>
+       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+       <plist version="1.0">
+       <dict>
+       	<key>NSServices</key>
+       	<array>
+       		<dict>
+       			<key>NSBackgroundColorName</key>
+       			<string>background</string>
+       			<key>NSIconName</key>
+       			<string>NSActionTemplate</string>
+       			<key>NSMenuItem</key>
+       			<dict>
+       				<key>default</key>
+       				<string>Open with VSCode</string>
+       			</dict>
+       			<key>NSMessage</key>
+       			<string>runWorkflowAsService</string>
+       			<key>NSSendFileTypes</key>
+       			<array>
+       				<string>public.item</string>
+       			</array>
+       		</dict>
+       	</array>
+       </dict>
+       </plist>
+       PLIST_EOF
+       cat > "$wf/document.wflow" <<'WFLOW_EOF'
+       <?xml version="1.0" encoding="UTF-8"?>
+       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+       <plist version="1.0">
+       <dict>
+       	<key>AMApplicationBuild</key>
+       	<string>528</string>
+       	<key>AMApplicationVersion</key>
+       	<string>2.10</string>
+       	<key>AMDocumentVersion</key>
+       	<string>2</string>
+       	<key>actions</key>
+       	<array>
+       		<dict>
+       			<key>action</key>
+       			<dict>
+       				<key>AMAccepts</key>
+       				<dict>
+       					<key>Container</key>
+       					<string>List</string>
+       					<key>Optional</key>
+       					<true/>
+       					<key>Types</key>
+       					<array>
+       						<string>com.apple.cocoa.string</string>
+       					</array>
+       				</dict>
+       				<key>AMActionVersion</key>
+       				<string>2.0.3</string>
+       				<key>AMApplication</key>
+       				<array>
+       					<string>Automator</string>
+       				</array>
+       				<key>AMParameterProperties</key>
+       				<dict>
+       					<key>COMMAND_STRING</key>
+       					<dict/>
+       					<key>CheckedForUserDefaultShell</key>
+       					<dict/>
+       					<key>inputMethod</key>
+       					<dict/>
+       					<key>shell</key>
+       					<dict/>
+       					<key>source</key>
+       					<dict/>
+       				</dict>
+       				<key>AMProvides</key>
+       				<dict>
+       					<key>Container</key>
+       					<string>List</string>
+       					<key>Types</key>
+       					<array>
+       						<string>com.apple.cocoa.string</string>
+       					</array>
+       				</dict>
+       				<key>ActionBundlePath</key>
+       				<string>/System/Library/Automator/Run Shell Script.action</string>
+       				<key>ActionName</key>
+       				<string>執行Shell工序指令</string>
+       				<key>ActionParameters</key>
+       				<dict>
+       					<key>COMMAND_STRING</key>
+       					<string>open -a 'Visual Studio Code' "$@"</string>
+       					<key>CheckedForUserDefaultShell</key>
+       					<true/>
+       					<key>inputMethod</key>
+       					<integer>1</integer>
+       					<key>shell</key>
+       					<string>/bin/zsh</string>
+       					<key>source</key>
+       					<string></string>
+       				</dict>
+       				<key>BundleIdentifier</key>
+       				<string>com.apple.RunShellScript</string>
+       				<key>CFBundleVersion</key>
+       				<string>2.0.3</string>
+       				<key>CanShowSelectedItemsWhenRun</key>
+       				<false/>
+       				<key>CanShowWhenRun</key>
+       				<true/>
+       				<key>Category</key>
+       				<array>
+       					<string>AMCategoryUtilities</string>
+       				</array>
+       				<key>Class Name</key>
+       				<string>RunShellScriptAction</string>
+       				<key>InputUUID</key>
+       				<string>B72373E9-1EA2-4E48-8571-3676371B34E8</string>
+       				<key>Keywords</key>
+       				<array>
+       					<string>Shell</string>
+       					<string>工序指令</string>
+       					<string>指令</string>
+       					<string>執行</string>
+       					<string>Unix</string>
+       				</array>
+       				<key>OutputUUID</key>
+       				<string>67899B25-D913-4836-B5B9-51939D782637</string>
+       				<key>UUID</key>
+       				<string>C2332465-45BA-4401-94E6-34F6C51F1297</string>
+       				<key>UnlocalizedApplications</key>
+       				<array>
+       					<string>Automator</string>
+       				</array>
+       				<key>arguments</key>
+       				<dict>
+       					<key>0</key>
+       					<dict>
+       						<key>default value</key>
+       						<integer>0</integer>
+       						<key>name</key>
+       						<string>inputMethod</string>
+       						<key>required</key>
+       						<string>0</string>
+       						<key>type</key>
+       						<string>0</string>
+       						<key>uuid</key>
+       						<string>0</string>
+       					</dict>
+       					<key>1</key>
+       					<dict>
+       						<key>default value</key>
+       						<false/>
+       						<key>name</key>
+       						<string>CheckedForUserDefaultShell</string>
+       						<key>required</key>
+       						<string>0</string>
+       						<key>type</key>
+       						<string>0</string>
+       						<key>uuid</key>
+       						<string>1</string>
+       					</dict>
+       					<key>2</key>
+       					<dict>
+       						<key>default value</key>
+       						<string></string>
+       						<key>name</key>
+       						<string>source</string>
+       						<key>required</key>
+       						<string>0</string>
+       						<key>type</key>
+       						<string>0</string>
+       						<key>uuid</key>
+       						<string>2</string>
+       					</dict>
+       					<key>3</key>
+       					<dict>
+       						<key>default value</key>
+       						<string></string>
+       						<key>name</key>
+       						<string>COMMAND_STRING</string>
+       						<key>required</key>
+       						<string>0</string>
+       						<key>type</key>
+       						<string>0</string>
+       						<key>uuid</key>
+       						<string>3</string>
+       					</dict>
+       					<key>4</key>
+       					<dict>
+       						<key>default value</key>
+       						<string>/bin/sh</string>
+       						<key>name</key>
+       						<string>shell</string>
+       						<key>required</key>
+       						<string>0</string>
+       						<key>type</key>
+       						<string>0</string>
+       						<key>uuid</key>
+       						<string>4</string>
+       					</dict>
+       				</dict>
+       				<key>isViewVisible</key>
+       				<integer>1</integer>
+       				<key>location</key>
+       				<string>309.000000:305.000000</string>
+       				<key>nibPath</key>
+       				<string>/System/Library/Automator/Run Shell Script.action/Contents/Resources/Base.lproj/main.nib</string>
+       			</dict>
+       			<key>isViewVisible</key>
+       			<integer>1</integer>
+       		</dict>
+       	</array>
+       	<key>connectors</key>
+       	<dict/>
+       	<key>workflowMetaData</key>
+       	<dict>
+       		<key>applicationBundleIDsByPath</key>
+       		<dict/>
+       		<key>applicationPaths</key>
+       		<array/>
+       		<key>inputTypeIdentifier</key>
+       		<string>com.apple.Automator.fileSystemObject</string>
+       		<key>outputTypeIdentifier</key>
+       		<string>com.apple.Automator.nothing</string>
+       		<key>presentationMode</key>
+       		<integer>15</integer>
+       		<key>processesInput</key>
+       		<false/>
+       		<key>serviceInputTypeIdentifier</key>
+       		<string>com.apple.Automator.fileSystemObject</string>
+       		<key>serviceOutputTypeIdentifier</key>
+       		<string>com.apple.Automator.nothing</string>
+       		<key>serviceProcessesInput</key>
+       		<false/>
+       		<key>systemImageName</key>
+       		<string>NSActionTemplate</string>
+       		<key>useAutomaticInputType</key>
+       		<false/>
+       		<key>workflowTypeIdentifier</key>
+       		<string>com.apple.Automator.servicesMenu</string>
+       	</dict>
+       </dict>
+       </plist>
+       WFLOW_EOF
+       # 重新整理服務選單（若右鍵選單未出現，登出再登入）
+       /System/Library/CoreServices/pbs -update
+       ```
+
+     </details>
 
 ## Chrony 校時 (解決 macbook 過度放電導致日期跑掉)
 
