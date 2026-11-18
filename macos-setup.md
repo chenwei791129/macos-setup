@@ -584,9 +584,7 @@ brew install go-size-analyzer
 ## 配置 VScode Extensions
 1. Setup Microsoft Visual Studio Code Extensions via cli
    ```shell
-   code --install-extension anthropic.claude-code
    code --install-extension astral-sh.ty
-   code --install-extension bierner.markdown-mermaid
    code --install-extension bmarkovic.haproxy
    code --install-extension caponetto.vscode-diff-viewer
    code --install-extension charliermarsh.ruff
@@ -594,15 +592,15 @@ brew install go-size-analyzer
    code --install-extension codezombiech.gitignore
    code --install-extension drblury.protobuf-vsc
    code --install-extension eamodio.gitlens
+   code --install-extension f5devcentral.vscode-f5
    code --install-extension fengtan.ldap-explorer
    code --install-extension firefox-devtools.vscode-firefox-debug
-   code --install-extension github.copilot
-   code --install-extension github.copilot-chat
    code --install-extension github.vscode-github-actions
    code --install-extension github.vscode-pull-request-github
    code --install-extension golang.go
    code --install-extension google.gemini-cli-vscode-ide-companion
    code --install-extension gruntfuggly.todo-tree
+   code --install-extension hashicorp.hcl
    code --install-extension hediet.vscode-drawio
    code --install-extension hogashi.crontab-syntax-highlight
    code --install-extension humao.rest-client
@@ -622,14 +620,13 @@ brew install go-size-analyzer
    code --install-extension ms-vscode-remote.remote-ssh
    code --install-extension ms-vscode-remote.remote-ssh-edit
    code --install-extension ms-vscode.makefile-tools
+   code --install-extension ms-vscode.powershell
    code --install-extension ms-vscode.remote-explorer
    code --install-extension ms-vscode.remote-server
    code --install-extension qwtel.sqlite-viewer
    code --install-extension redhat.ansible
    code --install-extension redhat.vscode-yaml
    code --install-extension samuelcolvin.jinjahtml
-   code --install-extension sanaajani.taskrunnercode
-   code --install-extension sst-dev.opencode
    code --install-extension tamasfe.even-better-toml
    code --install-extension tomoki1207.pdf
    code --install-extension vscode-icons-team.vscode-icons
