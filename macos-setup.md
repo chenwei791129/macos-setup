@@ -14,6 +14,7 @@
 
 1. Downloads Apps via package management
    ```shell
+   export HOMEBREW_NO_ASK=1 # 略過每個 brew install 的確認提示
    # 命令列工具
    brew install iproute2mac
    brew install watch
