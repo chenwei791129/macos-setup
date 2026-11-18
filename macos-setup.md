@@ -553,7 +553,7 @@ uv tool install asitop
 ## Go 開發環境
 1. Go Version Tool Setup
 ```shell
-mise use --global go@1.25
+mise use --global go@latest
 # 檔案大小分析工具 （e.g. gsa eol-scan-binary --format text）
 brew install go-size-analyzer
 ```
