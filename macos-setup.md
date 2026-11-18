@@ -764,7 +764,14 @@ pi install npm:pi-mcp-adapter
 #pi install npm:pi-herdr-agents
 pi install npm:pi-subagents
 pi install npm:pi-codex-goal
-pi install npm:pi-simplify
+# pi-simplify：上游 npm 版尚未包含 agent 可自行呼叫的 simplify tool（PR MattDevy/pi-extensions#185 未合併前）
+# 請 agent 從 PR 分支手動整合：
+#   repo: https://github.com/chenwei791129/pi-extensions-upstream
+#   branch: feat/pi-simplify-tool-184（套件位於 packages/pi-simplify）
+#   建置後以 npm pack 打包，解壓至 ~/.pi/agent/local-packages/pi-simplify，再執行：
+#   pi install ~/.pi/agent/local-packages/pi-simplify
+# PR 合併後改回：
+# pi install npm:pi-simplify
 pi install npm:@narumitw/pi-accounts
 pi install npm:@narumitw/pi-usage
 pi install npm:@gotgenes/pi-anthropic-auth
