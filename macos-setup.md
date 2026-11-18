@@ -86,6 +86,7 @@
    brew install agent-browser
    brew install atlassian/acli/acli
    brew install googleworkspace-cli
+   brew install ripgrep
 
    # GUI 應用程式 (cask)
    brew install --cask visual-studio-code
