@@ -769,6 +769,7 @@ pi install npm:pi-lens
 pi install npm:@chenwei791129/pi-local-settings
 pi install npm:@piex-dev/dap
 pi install npm:@dietrichgebert/ponytail
+pi install npm:pi-jev-model-router
 
 # 注意這個是不知名的專案，小心使用，需觀察
 pi install npm:pi-process-monitor@2
