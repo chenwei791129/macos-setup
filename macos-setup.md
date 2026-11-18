@@ -534,10 +534,11 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Install each python version (uv python 取代 pyenv)
 uv python list
+uv python install cpython3.15
 uv python install cpython3.14
 uv python install cpython3.13
 uv python install cpython3.12
-uv python pin --global 3.13
+uv python pin --global 3.15
 # 讓 mise 使用 uv 安裝的 Python，避免專案有 .python-version 時 mise 重複下載
 mise sync python --uv
 # (uv add 取代 pip)
