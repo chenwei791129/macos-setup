@@ -755,7 +755,8 @@ https://github.com/obra/superpowers
 ### Pi Coding Agent
 ```shell
 rtk init -g --agent pi
-npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+# 官方安裝腳本（鎖定相依版本，之後以 `pi update` 更新）
+curl -fsSL https://pi.dev/install.sh | sh
 pi install npm:pi-mcp-adapter
 #pi install npm:pi-herdr-agents
 pi install npm:pi-subagents
