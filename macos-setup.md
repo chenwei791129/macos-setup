@@ -31,7 +31,6 @@
    brew install fd
    brew install ipcalc
    brew install tlrc
-   # brew install libmaxminddb
    brew install mmdbinspect
    brew install rsync
    brew install tcpdump
@@ -52,7 +51,6 @@
    brew install rename
    brew install glab
    brew install tmux
-   brew install gping
    brew install connect
    brew install starship
    brew install socat
@@ -60,14 +58,14 @@
    brew install gnu-which
    brew install hashicorp/tap/packer
    brew install neovim
-   brew install terragrunt
+   # brew install terragrunt
    brew install mtr
    brew install nmap
    brew install shellcheck
    brew install btop
    brew install kind
    brew install kubecolor/tap/kubecolor
-   brew install awscli
+   # brew install awscli
    brew install cloud-provider-kind
    brew install bind
    brew install dnspyre
@@ -96,12 +94,12 @@
    brew install --cask firefox --language=zh-TW
    brew install --cask brave-browser
    brew install --cask podman-desktop # Compose 透過 Podman Desktop 安裝的 docker-compose，以 `podman compose` 使用
-   brew install --cask thunderbird --language=zh-TW
+   # brew install --cask thunderbird --language=zh-TW
    brew install --cask karabiner-elements
    brew install --cask monitorcontrol
    brew install --cask stats
    brew install --cask dbeaver-community
-   brew install --cask navicat-premium-lite
+   # brew install --cask navicat-premium-lite
    # brew install --cask macs-fan-control
    brew install --cask remote-desktop-manager
    brew install --cask ghostty
@@ -113,14 +111,14 @@
    brew install --cask pingplotter
    brew install --cask betterdisplay
    brew install --cask snipaste
-   brew install --cask parsec
+   # brew install --cask parsec
    # 搭配 freecad-mcp 進行 3d 列印元件設計
-   brew install --cask freecad
+   # brew install --cask freecad
    # For macOS 26 to enable back Launchpad
    brew install --cask launchos
    brew install --cask chenwei791129/apps/launchpal
    # brew install --cask Sikarugir-App/sikarugir/sikarugir
-   brew install --cask utm
+   # brew install --cask utm
    brew install --cask keka
    brew install --cask iina
    brew install --cask appcleaner
