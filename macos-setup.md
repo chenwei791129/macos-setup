@@ -128,6 +128,7 @@
    brew install --cask sourcetree
    brew install --cask gcloud-cli
    brew install --cask steipete/tap/codexbar
+   brew install --cask tailscale-app
    ```
 
 ## 安裝桌面應用
