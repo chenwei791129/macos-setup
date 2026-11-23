@@ -788,15 +788,7 @@ pi install npm:pi-jev-model-router
 # 注意這個是不知名的專案，小心使用，需觀察
 pi install npm:pi-process-monitor@2
 
-# 讓新 Pi session 預設能搜尋 monitor_status 等工具；保留其他設定，重跑也不會重複加入。
-(
-  set -e
-  settings="$HOME/.pi/agent/settings.json"
-  tmp=$(mktemp "${settings}.XXXXXX")
-  trap 'rm -f "$tmp"' EXIT
-  jq -e '.defaultTools |= ((. // []) | if index("+tool_search") == null then . + ["+tool_search"] else . end)' "$settings" > "$tmp"
-  mv "$tmp" "$settings"
-)
+f=~/.pi/agent/settings.json; t=$(mktemp "$f.XXXXXX") && jq -e '.defaultTools += (["+tool_search"] - (.defaultTools // []))' "$f" > "$t" && mv "$t" "$f"
 
 # setup global AGENTS.md
 vim ~/.pi/agent/AGENTS.md
