@@ -107,8 +107,7 @@
    brew install --cask ghostty
    brew install --cask spotify
    brew install --cask aldente
-   #brew install --cask hiddenbar
-   brew install --cask thaw
+   brew install --cask hiddenbar
    brew install --cask notion
    brew install --cask pingplotter
    brew install --cask betterdisplay
