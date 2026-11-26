@@ -505,7 +505,7 @@ mise settings add idiomatic_version_file_enable_tools python
 mise settings add idiomatic_version_file_enable_tools terraform
 
 # 全域預設版本（Go、Node.js、Bun 見各自段落）
-mise use --global kubectl@1.35.3
+mise use --global kubectl@latest
 mise use --global terraform@latest
 ```
 
@@ -526,7 +526,6 @@ mise use --global terraform@latest
    ```shell
    echo 'eval "$(starship init zsh)"' >> ~/.zshrc
    ```
-1. Tabby 已內建 Zmodem（sz/rz）檔案傳輸，本機不需額外設定；遠端主機需安裝 `lrzsz`
 
 ## Python 開發環境
 1. Python Version Tool Setup
@@ -665,30 +664,16 @@ brew install go-size-analyzer
    pnpm setup
    ```
 
-## 即時翻譯 
-
-```shell
-# 安裝虛擬音效卡 (require sudo password)
-brew install --cask blackhole-2ch
-# 打開 `音訊 MIDI 設定` APP
-#  左下角 + → 建立多重輸出裝置, 右側勾選兩項 (你的耳機/喇叭 and BlackHole 2ch), 勾選兩者的「漂移修正」,  重新命名為「Meeting Multi-Output」
-
-```
-
 ## 安裝 AI 開發環境
 
 MCPs
-- Sequential Thinking
 - Context7
 - Chrome DevTools
-- Serena
 
 CLIs
 - Claude Code
 - Codex Cli
-
-IDEs
-- Visual Studio Code
+- Pi Coding Agent
 
 RTK
 ```shell
@@ -807,6 +792,12 @@ claude plugin
 # obra/superpowers-marketplace
 /plugin marketplace add obra/superpowers-marketplace
 /plugin install superpowers@superpowers-marketplace
+```
+
+### Skills
+
+```shell
+
 ```
 
 ## Other
