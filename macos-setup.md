@@ -145,6 +145,7 @@
 1. Firefox Settings (about:config)
    - browser.tabs.loadBookmarksInTabs: true
    - browser.bookmarks.openInTabClosesMenu: false
+   - network.websocket.delay-failed-reconnects: false
 
 ## 系統設置
 1. System Settings
