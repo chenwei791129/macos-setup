@@ -560,6 +560,24 @@ mise use --global go@latest
 brew install go-size-analyzer
 ```
 
+## Rust 開發環境
+
+Rust 在 macOS 上需要 Apple 的連結器與 macOS SDK。如果安裝 Homebrew 時已經裝好 Xcode Command Line Tools，或目前使用的是完整 Xcode，就不用再裝。先用 `xcrun --find clang` 和 `xcrun --sdk macosx --show-sdk-path` 確認；若尚未安裝 Apple 開發工具，再執行 `xcode-select --install`，等安裝完成後繼續。
+
+使用 [rustup](https://rustup.rs/) 管理 Rust 工具鏈。預設安裝 stable，包含 `rustc`、`cargo`、`rustfmt` 和 Clippy；不必另外用 Homebrew 或 mise 安裝 Rust。
+
+```shell
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+
+rustc --version
+cargo --version
+cargo fmt --version
+cargo clippy --version
+```
+
+VS Code 的 `rust-analyzer` 已列在下方擴充套件清單；需要用中斷點除錯時，再選裝 CodeLLDB（`vadimcn.vscode-lldb`）。
+
 ## PHP 開發環境
 
 1. [PHP Version Manager](https://github.com/Thavarshan/phpvm)
@@ -628,6 +646,7 @@ brew install go-size-analyzer
    code --install-extension qwtel.sqlite-viewer
    code --install-extension redhat.ansible
    code --install-extension redhat.vscode-yaml
+   code --install-extension rust-lang.rust-analyzer
    code --install-extension samuelcolvin.jinjahtml
    code --install-extension tamasfe.even-better-toml
    code --install-extension tomoki1207.pdf
