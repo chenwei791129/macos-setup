@@ -129,6 +129,7 @@
    brew install --cask steipete/tap/codexbar
    brew install --cask tailscale-app
    brew install --cask discord
+   brew install --cask herdr-app
    ```
 
 ## 安裝桌面應用
