@@ -130,6 +130,7 @@
    brew install --cask tailscale-app
    brew install --cask discord
    brew install --cask herdr-app
+   brew install --cask artcraft-launcher
    ```
 
 ## 安裝桌面應用
