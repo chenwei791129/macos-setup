@@ -745,10 +745,6 @@ npx skills add https://github.com/cloudflare/security-audit-skill \
   --skill security-audit \
   --global
 
-# herdr-cli
-curl -fsSL https://herdr.dev/install.sh | sh
-npx skills add -g -y herdrdev/herdr --skill herdr
-
 # https://github.com/microsoft/playwright-cli for 開發使用 (debug 功能豐富)
 pnpm add -g @playwright/cli@latest
 cd ~ && playwright-cli install --skills
