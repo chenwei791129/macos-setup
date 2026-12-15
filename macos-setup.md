@@ -820,4 +820,6 @@ claude plugin
 
 ## Other
 
-- 中國翻牆：https://github.com/yanue/V2rayU (GUI client for Xray)
+- 中國翻牆：
+  - Server: [Project X](https://xtls.github.io/), [Xray-core - GitHub](https://github.com/xtls/xray-core)
+  - Client: [***v2rayN](https://github.com/2dust/v2rayN), [V2rayU](https://github.com/yanue/V2rayU), [V2RayXS](https://github.com/tzmax/V2RayXS), [OneXray](https://github.com/YuanDevTeam/OneXray)
